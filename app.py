@@ -1,59 +1,6 @@
 import streamlit as st
 
 # --------------------------
-# Custom CSS Styling
-# --------------------------
-st.markdown("""
-    <style>
-    /* Background gradient */
-    .stApp {
-        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-        font-family: 'Segoe UI', sans-serif;
-    }
-    /* Title */
-    h1 {
-        color: #2c3e50;
-        text-align: center;
-        font-size: 40px !important;
-        margin-bottom: 20px;
-    }
-    /* Subheaders */
-    h3 {
-        color: #34495e;
-        margin-top: 20px;
-    }
-    /* Checkbox labels */
-    label {
-        font-size: 18px !important;
-        color: #2c3e50 !important;
-    }
-    /* Buttons */
-    div.stButton > button {
-        background-color: #2c3e50;
-        color: white;
-        border-radius: 8px;
-        padding: 10px 20px;
-        font-size: 18px;
-        border: none;
-        transition: 0.3s;
-    }
-    div.stButton > button:hover {
-        background-color: #1abc9c;
-        color: white;
-    }
-    /* Order summary box */
-    .order-box {
-        background-color: #ffffff;
-        border: 2px solid #1abc9c;
-        border-radius: 10px;
-        padding: 15px;
-        margin-top: 20px;
-        box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
-    }
-    </style>
-""", unsafe_allow_html=True)
-
-# --------------------------
 # Café Menu
 # --------------------------
 menu = {
@@ -64,9 +11,27 @@ menu = {
     'Coffee': 130,
 }
 
-st.title("Python Café")
+# --------------------------
+# Page Configuration
+# --------------------------
+st.set_page_config(
+    page_title="Python Café",
+    page_icon="☕",
+    layout="centered"
+)
 
-st.write("Welcome to our café! Please select your items below:")
+# --------------------------
+# Header
+# --------------------------
+st.markdown(
+    """
+    <div style='text-align: center; padding: 15px;'>
+        <h1 style='color: #2c3e50; font-size: 42px;'>Python Café</h1>
+        <p style='color: #555; font-size: 18px;'>Welcome! Select your favorite items and place an order.</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 # --------------------------
 # User Selection
@@ -74,30 +39,26 @@ st.write("Welcome to our café! Please select your items below:")
 order_items = []
 order_total = 0
 
+st.subheader("Menu")
 for item, price in menu.items():
     if st.checkbox(f"{item} — Rs.{price}"):
         order_items.append(item)
         order_total += price
 
 # --------------------------
-# Show Current Order
+# Order Summary
 # --------------------------
 if order_items:
-    st.markdown(
-        f"""
-        <div class="order-box">
-            <h3>Your Order</h3>
-            <p><b>Items:</b> {", ".join(order_items)}</p>
-            <p><b>Total:</b> Rs.{order_total}</p>
-        </div>
-        """, unsafe_allow_html=True
-    )
+    st.markdown("---")
+    st.subheader("Your Order")
+    st.write(f"**Items:** {', '.join(order_items)}")
+    st.write(f"**Total Bill:** Rs.{order_total}")
 
 # --------------------------
-# Checkout Button
+# Checkout
 # --------------------------
 if st.button("Checkout"):
     if order_total == 0:
         st.warning("You haven’t ordered anything yet!")
     else:
-        st.success(f"Order confirmed! Your total bill is Rs.{order_total}")
+        st.success(f"✅ Order confirmed! Your total is Rs.{order_total}")
